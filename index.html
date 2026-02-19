@@ -117,6 +117,28 @@
   margin-bottom: 2rem;
 }
 
+.hero-anim {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: heroFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.4s;
+}
+
+.delay-2 {
+  animation-delay: 0.8s;
+}
+
+@keyframes heroFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
 .hero-btn {
   display: inline-block;
   padding: 0.8rem 1.6rem;
@@ -212,9 +234,42 @@
       border: 0;
     }
 
-    .contacts p {
-      margin-bottom: 0.5rem;
-    }
+   .contacts {
+  text-align: center;
+}
+
+.contact-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.contact-card {
+  background: white;
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  transition: 0.35s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.contact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.08);
+}
+
+.contact-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--azzurro), var(--lilla));
+  font-size: 1.4rem;
+}
+
 
     footer {
       padding: 2rem 1rem;
@@ -244,6 +299,47 @@
         display: block;
       }
     }
+
+    .approach {
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+.approach-inner {
+  max-width: 900px;
+  margin: auto;
+}
+
+.approach-intro {
+  margin: 1rem auto 3rem;
+  font-size: 1.1rem;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.approach-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1.8s ease;
+}
+
+.approach-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.circle {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azzurro), var(--lilla));
+}
+
   </style>
 </head>
 
@@ -266,16 +362,50 @@
 </header>
 
 <section id="cosa" class="hero-section">
-  <div class="hero-content">
-    <h1>Uno spazio di ascolto,<br>cura e consapevolezza</h1>
-    <p>
-      Siamo un’équipe di psicologi che accompagna le persone
-      nei momenti di difficoltà, cambiamento e crescita personale,
-      con attenzione, rispetto e competenza.
+ <div class="hero-content">
+  <h1 class="hero-anim">Uno spazio di ascolto,<br>cura e consapevolezza</h1>
+
+  <p class="hero-anim delay-1">
+    Siamo un’équipe di psicologi che accompagna le persone
+    nei momenti di difficoltà, cambiamento e crescita personale,
+    con attenzione, rispetto e competenza.
+  </p>
+
+  <a href="#contatti" class="hero-btn hero-anim delay-2">Contattaci</a>
+</div>
+</section>
+
+<section class="approach">
+  <div class="approach-inner">
+    <h2>Il nostro modo di lavorare</h2>
+    <p class="approach-intro">
+      Crediamo in uno spazio sicuro, accogliente e non giudicante,
+      in cui ogni persona possa esplorare le proprie risorse e costruire
+      nuove possibilità di benessere.
     </p>
-    <a href="#contatti" class="hero-btn">Contattaci</a>
+
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="circle"></div>
+        <h3>Ascolto</h3>
+        <p>Un tempo e uno spazio dedicati alla persona, con attenzione autentica e presenza.</p>
+      </div>
+
+      <div class="approach-item">
+        <div class="circle"></div>
+        <h3>Personalizzazione</h3>
+        <p>Percorsi costruiti insieme, nel rispetto della storia e dei bisogni individuali.</p>
+      </div>
+
+      <div class="approach-item">
+        <div class="circle"></div>
+        <h3>Competenza</h3>
+        <p>Formazione continua e strumenti clinici aggiornati per interventi efficaci.</p>
+      </div>
+    </div>
   </div>
 </section>
+
 
 <section id="team">
   <h2>Il team</h2>
@@ -358,9 +488,31 @@
 
 <section id="contatti" class="contacts">
   <h2>Contatti</h2>
-  <p>Email: info@equipepsicologi.it</p>
-  <p>Telefono: 000 000 0000</p>
+
+  <div class="contact-grid">
+
+    <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3>Email</h3>
+      <p>info@equipepsicologi.it</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <h3>Telefono</h3>
+      <p>000 000 0000</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>Studio</h3>
+      <p>Via Roma 1, Milano</p>
+    </div>
+
+  </div>
+
 </section>
+
 
 <footer>
   © 2026 Équipe di Psicologi – Tutti i diritti riservati
@@ -396,6 +548,30 @@ accordions.forEach(btn => {
   });
 });
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const elements = document.querySelectorAll(".approach-item, .fade-up");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      } else {
+        entry.target.classList.remove("show");
+      }
+
+    });
+  }, { threshold: 0.2 });
+
+  elements.forEach(el => observer.observe(el));
+
+});
+</script>
+
+
 
 </body>
 </html>
