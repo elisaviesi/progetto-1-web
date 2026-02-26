@@ -4,343 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Équipe di Psicologi</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-        margin: 0;
-  padding: 0;
-  width: 100%;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      background-color: #f9fbfc;
-      color: #333;
-    }
-
-    :root {
-      --azzurro: #cfe8e6;
-      --lilla: #e6d9f2;
-      --accent: #8aa6a3;
-    }
-
-    header {
-      position: fixed;
-      top: 0;
-      width: 100%;
-      background: white;
-      border-bottom: 1px solid #eee;
-      z-index: 100;
-    }
-
-    .nav {
-      max-width: 1100px;
-      margin: auto;
-      padding: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-weight: 600;
-    }
-
-    nav ul {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #333;
-      font-size: 0.9rem;
-    }
-
-    .hamburger {
-      display: none;
-      cursor: pointer;
-      font-size: 1.4rem;
-    }
-
-   section {
-      max-width: 1100px;
-      margin: auto;
-      padding: 6rem 1rem 4rem;
-    }
-
-    section:first-of-type {
-      padding-top: 8rem;
-    }
-
-    h2 {
-      margin-bottom: 1rem;
-      font-weight: 500;
-    }
-
-    p {
-      max-width: 700px;
-    }
-
-    .hero-section {
-  min-height: 100vh;
-  min-width: 100vw;
-  background: linear-gradient(135deg, var(--azzurro), var(--lilla));
-  display: flex;
-  align-items: center;
-}
-
-.hero-content {
-  max-width: 800px;
-  padding: 64px;
-}
-
-.hero-content h1 {
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 500;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-}
-
-.hero-content p {
-  font-size: 1.1rem;
-  max-width: 600px;
-  margin-bottom: 2rem;
-}
-
-.hero-anim {
-  opacity: 0;
-  transform: translateY(40px);
-  animation: heroFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.delay-1 {
-  animation-delay: 0.4s;
-}
-
-.delay-2 {
-  animation-delay: 0.8s;
-}
-
-@keyframes heroFade {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-.hero-btn {
-  display: inline-block;
-  padding: 0.8rem 1.6rem;
-  background: white;
-  color: #333;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.hero-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-
-    .card {
-  background:linear-gradient(135deg, var(--azzurro), var(--lilla));
-  padding: 1.5rem;
-  border-radius: 12px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-}
-
-.card img {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 50%;
-  margin-bottom: 1rem;
-  border: 2px solid var(--accent);
-}
-
-    .accordion {
-  margin-bottom: 1rem;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid #ddd;
-}
-
-.accordion-btn {
-  width: 100%;
-  text-align: left;
-  padding: 1rem 1.2rem;
-  background: var(--azzurro);
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 1rem;
-  transition: background 0.2s;
-}
-
-.accordion-btn:hover {
-  background: var(--lilla);
-}
-
-.accordion-content {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-  background: #f9f9f9;
-  padding: 0 1.2rem;
-}
-
-.accordion-content p {
-  padding: 1rem 0;
-  margin: 0;
-}
-    .map {
-      margin-top: 2rem;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .map iframe {
-      width: 100%;
-      height: 350px;
-      border: 0;
-    }
-
-   .contacts {
-  text-align: center;
-}
-
-.contact-grid {
-  margin-top: 3rem;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 2rem;
-}
-
-.contact-card {
-  background: white;
-  padding: 2rem 1.5rem;
-  border-radius: 16px;
-  transition: 0.35s ease;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-}
-
-.contact-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 35px rgba(0,0,0,0.08);
-}
-
-.contact-icon {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--azzurro), var(--lilla));
-  font-size: 1.4rem;
-}
-
-
-    footer {
-      padding: 2rem 1rem;
-      text-align: center;
-      font-size: 0.8rem;
-      color: #777;
-    }
-
-    @media (max-width: 768px) {
-      nav ul {
-        display: none;
-        flex-direction: column;
-        background: white;
-        position: absolute;
-        top: 60px;
-        right: 1rem;
-        padding: 1rem;
-        border-radius: 8px;
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-      }
-
-      nav ul.open {
-        display: flex;
-      }
-
-      .hamburger {
-        display: block;
-      }
-    }
-
-    .approach {
-  padding: 5rem 1.5rem;
-  text-align: center;
-}
-
-.approach-inner {
-  max-width: 900px;
-  margin: auto;
-}
-
-.approach-intro {
-  margin: 1rem auto 3rem;
-  font-size: 1.1rem;
-}
-
-.approach-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 2rem;
-}
-
-.approach-item {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: 1.8s ease;
-}
-
-.approach-item.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.circle {
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 1rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--azzurro), var(--lilla));
-}
-
-  </style>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 
 <body>
@@ -355,26 +19,27 @@
         <li><a href="#team">Il team</a></li>
         <li><a href="#aree">Aree di intervento</a></li>
         <li><a href="#dove">Dove puoi trovarci</a></li>
+        <li><a href="#richiesta">Prenota</a></li>
         <li><a href="#contatti">Contatti</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
+<!-- HERO -->
 <section id="cosa" class="hero-section">
- <div class="hero-content">
-  <h1 class="hero-anim">Uno spazio di ascolto,<br>cura e consapevolezza</h1>
-
-  <p class="hero-anim delay-1">
-    Siamo un’équipe di psicologi che accompagna le persone
-    nei momenti di difficoltà, cambiamento e crescita personale,
-    con attenzione, rispetto e competenza.
-  </p>
-
-  <a href="#contatti" class="hero-btn hero-anim delay-2">Contattaci</a>
-</div>
+  <div class="hero-content">
+    <h1 class="hero-anim">Uno spazio di ascolto,<br>cura e consapevolezza</h1>
+    <p class="hero-anim delay-1">
+      Siamo un'équipe di psicologi che accompagna le persone
+      nei momenti di difficoltà, cambiamento e crescita personale,
+      con attenzione, rispetto e competenza.
+    </p>
+    <a href="#contatti" class="hero-btn hero-anim delay-2">Contattaci</a>
+  </div>
 </section>
 
+<!-- APPROCCIO -->
 <section class="approach">
   <div class="approach-inner">
     <h2>Il nostro modo di lavorare</h2>
@@ -390,13 +55,11 @@
         <h3>Ascolto</h3>
         <p>Un tempo e uno spazio dedicati alla persona, con attenzione autentica e presenza.</p>
       </div>
-
       <div class="approach-item">
         <div class="circle"></div>
         <h3>Personalizzazione</h3>
         <p>Percorsi costruiti insieme, nel rispetto della storia e dei bisogni individuali.</p>
       </div>
-
       <div class="approach-item">
         <div class="circle"></div>
         <h3>Competenza</h3>
@@ -406,38 +69,39 @@
   </div>
 </section>
 
-
+<!-- TEAM — FIX: rimosso il div.team-grid duplicato e aggiunto </div> mancante per chiudere l'ultima card -->
 <section id="team">
   <h2>Il team</h2>
   <div class="team-grid">
-    <div class="team-grid">
-  <div class="card">
-    <img src="https://via.placeholder.com/150" alt="Anna Rossi">
-    <h3>Anna Rossi</h3>
-    <span>Psicologia clinica</span>
-  </div>
-  <div class="card">
-    <img src="https://via.placeholder.com/150" alt="Luca Bianchi">
-    <h3>Luca Bianchi</h3>
-    <span>Psicoterapia cognitiva</span>
-  </div>
-  <div class="card">
-    <img src="https://via.placeholder.com/150" alt="Martina Verdi">
-    <h3>Martina Verdi</h3>
-    <span>Psicologia dell’età evolutiva</span>
-  </div>
-  <div class="card">
-    <img src="https://via.placeholder.com/150" alt="Paolo Neri">
-    <h3>Paolo Neri</h3>
-    <span>Psicologia delle relazioni</span>
-  </div>
-  <div class="card">
-    <img src="https://via.placeholder.com/150" alt="Giulia Conti">
-    <h3>Giulia Conti</h3>
-    <span>Psicologia del benessere</span>
+    <div class="card">
+      <img src="https://via.placeholder.com/150" alt="Anna Rossi">
+      <h3>Anna Rossi</h3>
+      <span>Psicologia clinica</span>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/150" alt="Luca Bianchi">
+      <h3>Luca Bianchi</h3>
+      <span>Psicoterapia cognitiva</span>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/150" alt="Martina Verdi">
+      <h3>Martina Verdi</h3>
+      <span>Psicologia dell'età evolutiva</span>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/150" alt="Paolo Neri">
+      <h3>Paolo Neri</h3>
+      <span>Psicologia delle relazioni</span>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/150" alt="Giulia Conti">
+      <h3>Giulia Conti</h3>
+      <span>Psicologia del benessere</span>
+    </div>
   </div>
 </section>
 
+<!-- AREE DI INTERVENTO -->
 <section id="aree">
   <h2>Aree di intervento</h2>
   <div class="areas">
@@ -447,21 +111,18 @@
         <p>Offriamo percorsi personalizzati per accompagnare il singolo nei momenti di difficoltà, stress o cambiamento personale.</p>
       </div>
     </div>
-
     <div class="accordion">
       <button class="accordion-btn">Coppia e relazioni</button>
       <div class="accordion-content">
         <p>Supportiamo le coppie e le relazioni interpersonali con percorsi di ascolto e mediazione, per migliorare la comunicazione e il benessere.</p>
       </div>
     </div>
-
     <div class="accordion">
       <button class="accordion-btn">Adolescenza</button>
       <div class="accordion-content">
-        <p>Accompagniamo adolescenti e famiglie in percorsi di crescita, gestione delle emozioni e sviluppo dell’autonomia.</p>
+        <p>Accompagniamo adolescenti e famiglie in percorsi di crescita, gestione delle emozioni e sviluppo dell'autonomia.</p>
       </div>
     </div>
-
     <div class="accordion">
       <button class="accordion-btn">Ansia e stress</button>
       <div class="accordion-content">
@@ -471,14 +132,12 @@
   </div>
 </section>
 
+<!-- DOVE -->
 <section id="dove">
   <h2>Dove puoi trovarci</h2>
-  <p>
-    Riceviamo su appuntamento presso il nostro studio.
-  </p>
-
+  <p>Riceviamo su appuntamento presso il nostro studio.</p>
   <div class="map">
-    <iframe 
+    <iframe
       src="https://www.google.com/maps?q=Via%20Roma%201,%20Milano&output=embed"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade">
@@ -486,92 +145,170 @@
   </div>
 </section>
 
+<!-- FORM RICHIESTA APPUNTAMENTO -->
+<section id="richiesta" class="form-section">
+  <h2>Richiedi un primo colloquio</h2>
+  <p class="form-intro">Compila il modulo e ti risponderemo entro 48 ore. Ogni informazione è trattata con la massima riservatezza.</p>
+
+  <form
+    action="https://formsubmit.co/info@equipepsicologi.it"
+    method="POST"
+    class="contact-form"
+    id="contactForm"
+    novalidate
+  >
+    <!-- Configurazione FormSubmit -->
+    <input type="hidden" name="_subject" value="Nuova richiesta di colloquio">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nome">Nome *</label>
+        <input type="text" id="nome" name="nome" placeholder="Il tuo nome" required>
+      </div>
+      <div class="form-group">
+        <label for="cognome">Cognome *</label>
+        <input type="text" id="cognome" name="cognome" placeholder="Il tuo cognome" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" placeholder="tua@email.it" required>
+      </div>
+      <div class="form-group">
+        <label for="telefono">Telefono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="+39 000 000 0000">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="eta">Fascia d'età</label>
+        <select id="eta" name="eta">
+          <option value="" disabled selected>Seleziona</option>
+          <option value="under18">Meno di 18 anni</option>
+          <option value="18-25">18 – 25 anni</option>
+          <option value="26-40">26 – 40 anni</option>
+          <option value="41-60">41 – 60 anni</option>
+          <option value="over60">Oltre 60 anni</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="modalita">Modalità preferita</label>
+        <select id="modalita" name="modalita">
+          <option value="" disabled selected>Seleziona</option>
+          <option value="presenza">In presenza</option>
+          <option value="online">Online</option>
+          <option value="entrambe">Entrambe</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Area di interesse *</label>
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="area" value="Supporto individuale"> Supporto individuale
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="area" value="Coppia e relazioni"> Coppia e relazioni
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="area" value="Adolescenza"> Adolescenza
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="area" value="Ansia e stress"> Ansia e stress
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="disponibilita">Disponibilità oraria preferita</label>
+      <select id="disponibilita" name="disponibilita">
+        <option value="" disabled selected>Seleziona una fascia oraria</option>
+        <option value="mattina">Mattina (9:00 – 13:00)</option>
+        <option value="pomeriggio">Pomeriggio (13:00 – 17:00)</option>
+        <option value="sera">Tardo pomeriggio / sera (17:00 – 20:00)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="messaggio">Raccontaci brevemente cosa ti porta qui *</label>
+      <textarea id="messaggio" name="messaggio" rows="5" placeholder="Scrivi liberamente. Non c'è un modo giusto o sbagliato per iniziare." required></textarea>
+    </div>
+
+    <div class="form-group privacy-group">
+      <label class="checkbox-label">
+        <input type="checkbox" name="privacy" required>
+        Ho letto e accetto la <a href="#" class="privacy-link">Privacy Policy</a>. Acconsento al trattamento dei miei dati personali per essere ricontattato. *
+      </label>
+    </div>
+
+    <button type="submit" class="form-btn">Invia la richiesta</button>
+  </form>
+</section>
+
+<!-- CONTATTI -->
 <section id="contatti" class="contacts">
   <h2>Contatti</h2>
-
   <div class="contact-grid">
-
     <div class="contact-card">
       <div class="contact-icon">📧</div>
       <h3>Email</h3>
-      <p>info@equipepsicologi.it</p>
+      <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6801060e07280d191d01180d181b010b0704070f0146011c">[email&#160;protected]</a></p>
     </div>
-
     <div class="contact-card">
       <div class="contact-icon">📞</div>
       <h3>Telefono</h3>
       <p>000 000 0000</p>
     </div>
-
     <div class="contact-card">
       <div class="contact-icon">📍</div>
       <h3>Studio</h3>
       <p>Via Roma 1, Milano</p>
     </div>
+  </div>
+</section>
+
+<footer>
+  <footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <div class="footer-logo">Équipe Psicologi</div>
+      <p>Uno spazio di ascolto, cura e consapevolezza.<br>Siamo qui per accompagnarti.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Navigazione</h4>
+      <ul>
+        <li><a href="#cosa">Cosa facciamo</a></li>
+        <li><a href="#team">Il team</a></li>
+        <li><a href="#aree">Aree di intervento</a></li>
+        <li><a href="#dove">Dove siamo</a></li>
+        <li><a href="#richiesta">Prenota</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contacts">
+      <h4>Contatti</h4>
+      <p>📧 info@equipepsicologi.it</p>
+      <p>📞 000 000 0000</p>
+      <p>📍 Via Roma 1, Milano</p>
+    </div>
 
   </div>
 
-</section>
-
-
-<footer>
-  © 2026 Équipe di Psicologi – Tutti i diritti riservati
+  <div class="footer-bottom">
+    © 2026 Équipe di Psicologi – Tutti i diritti riservati &nbsp;·&nbsp; <a href="#">Privacy Policy</a>
+  </div>
 </footer>
 
-<script>
-  const hamburger = document.getElementById('hamburger');
-  const menu = document.getElementById('menu');
-
-  hamburger.addEventListener('click', () => {
-    menu.classList.toggle('open');
-  });
-</script>
-
-<script>
-const accordions = document.querySelectorAll('.accordion-btn');
-
-accordions.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const content = btn.nextElementSibling;
-
-    // Chiude tutti gli altri
-    document.querySelectorAll('.accordion-content').forEach(c => {
-      if(c !== content) c.style.maxHeight = null;
-    });
-
-    // Toggle corrente
-    if(content.style.maxHeight){
-      content.style.maxHeight = null;
-    } else {
-      content.style.maxHeight = content.scrollHeight + "px";
-    }
-  });
-});
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-
-  const elements = document.querySelectorAll(".approach-item, .fade-up");
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-
-      if (entry.isIntersecting) {
-        entry.target.classList.add("show");
-      } else {
-        entry.target.classList.remove("show");
-      }
-
-    });
-  }, { threshold: 0.2 });
-
-  elements.forEach(el => observer.observe(el));
-
-});
-</script>
-
-
+<script src="js/main.js"></script>
 
 </body>
 </html>
