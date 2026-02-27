@@ -4,8 +4,8 @@ const menu = document.getElementById('menu');
 
 hamburger.addEventListener('click', () => {
   menu.classList.toggle('open');
+  hamburger.classList.toggle('open');
 });
-
 
 // ── ACCORDION ──
 const accordions = document.querySelectorAll('.accordion-btn');
@@ -65,4 +65,23 @@ hero.addEventListener('mousemove', (e) => {
       var(--lilla)
     )
   `;
+
+  // ── HEADER SCROLL COLOR ──
+const header = document.querySelector('header');
+const heroSection = document.querySelector('.hero-section');
+
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // Siamo nella hero → header bianco
+      header.classList.remove('header-scrolled');
+    } else {
+      // Siamo fuori dalla hero → header con gradiente
+      header.classList.add('header-scrolled');
+    }
+  });
+}, { threshold: 0.1 });
+
+heroObserver.observe(heroSection);
+
 });
